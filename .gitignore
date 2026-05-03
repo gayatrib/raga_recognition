@@ -1,0 +1,23 @@
+# Virtual environment
+.venv/
+
+# Dataset (too large for git)
+data/
+
+# Checkpoints (large binary files)
+checkpoints/*.pt
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Outputs
+outputs/
