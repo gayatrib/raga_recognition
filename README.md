@@ -39,6 +39,7 @@ Top-3 predictions + confidence + attention map
 - Python 3.10+
 - NVIDIA GPU with CUDA (recommended; CPU works but training is slow)
 - ~5 GB free disk space (for dataset features + model)
+-  data/cmd needs to be downloaded separately via python src/data/download.py
 
 ### Install
 
