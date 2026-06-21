@@ -33,3 +33,9 @@ gradio>=4.0.0,<6.0.0
 # ── Notebooks ─────────────────────────────────────────────────────────────────
 jupyter>=1.0.0
 ipywidgets>=7.0.0
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=7.0.0
+
+# ── Agentmark (code provenance — optional, needs registration at agentmark.dev) ──
+# agentmark>=0.1.0

@@ -21,3 +21,7 @@ __pycache__/
 
 # Outputs
 outputs/
+
+# Agentmark — never commit private keys
+agentmark/pipeline_key.der
+agentmark/pipeline_key.pub.der

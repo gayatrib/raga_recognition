@@ -24,7 +24,7 @@ from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
 from tqdm import tqdm
 
-from src.data.dataset import get_dataloaders
+from src.data.dataset_direct import get_dataloaders_direct
 from src.models.deepsrgm import build_model, ModelConfig
 from src.training.evaluate import evaluate
 
@@ -68,7 +68,7 @@ def train_epoch(
 
 
 def train(
-    features_dir: str,
+    features_dir: str = "data/cmd/RagaDataset/Carnatic",
     checkpoint_dir: str = "checkpoints",
     epochs: int = 60,
     batch_size: int = 64,
@@ -95,8 +95,8 @@ def train(
         print("GPU: Apple Silicon MPS")
 
     # --- Data ---
-    train_loader, val_loader, test_loader, raga_to_idx = get_dataloaders(
-        data_home=features_dir,
+    train_loader, val_loader, test_loader, raga_to_idx = get_dataloaders_direct(
+        data_root=features_dir,
         batch_size=batch_size,
         seq_len=seq_len,
         num_workers=num_workers,
@@ -205,7 +205,7 @@ def train(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train DEEPSRGM on CMD-40")
-    parser.add_argument("--features_dir", default="data/cmd/features")
+    parser.add_argument("--features_dir", default="data/cmd/RagaDataset/Carnatic")
     parser.add_argument("--checkpoint_dir", default="checkpoints")
     parser.add_argument("--epochs", type=int, default=60)
     parser.add_argument("--batch_size", type=int, default=64)

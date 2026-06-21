@@ -162,6 +162,13 @@ class DEEPSRGM(nn.Module):
         # Shape: (batch, seq_len)
         silence_mask = (x.squeeze(-1) < -4.9)
 
+        # If every frame is masked for a batch item, unmask frame 0 to prevent
+        # NaN from all-masked MultiheadAttention softmax (0/0 → NaN).
+        all_masked = silence_mask.all(dim=1)   # (batch,)
+        if all_masked.any():
+            silence_mask = silence_mask.clone()
+            silence_mask[all_masked, 0] = False
+
         # Project input
         x = self.input_proj(x)       # (batch, seq_len, hidden_size)
         x = self.input_norm(x)

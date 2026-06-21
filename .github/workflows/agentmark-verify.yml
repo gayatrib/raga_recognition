@@ -1,0 +1,31 @@
+name: Agentmark provenance check
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install agentmark
+        run: pip install agentmark
+
+      - name: Verify manifests in agentmark/manifests/
+        run: |
+          if [ -d agentmark/manifests ] && ls agentmark/manifests/*.json 1>/dev/null 2>&1; then
+            for f in agentmark/manifests/*.json; do
+              echo "Verifying $f"
+              python agentmark/pipeline.py verify "$f"
+            done
+          else
+            echo "No manifests found — skipping verification."
+          fi
+
+      - name: Agentmark action (strict)
+        uses: agentmark-dev/agentmark-action@v1
+        with:
+          strict: false   # set to true once pipeline is registered
+        continue-on-error: true
